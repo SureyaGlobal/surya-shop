@@ -209,7 +209,7 @@ view();loadCat();
     if(!C||!(C.isNativePlatform&&C.isNativePlatform()))return;
     const AM=C.Plugins&&C.Plugins.AdMob;
     if(!AM)return;
-    const BANNER_ID='ca-app-pub-3940256099942544/6300978111';
+    const BANNER_ID='ca-app-pub-1231085328996317/2975757820';
     const TEST=BANNER_ID.indexOf('3940256099942544')>-1;
     const pad=h=>{document.body.style.paddingBottom=(h||60)+'px'};
     try{AM.addListener('bannerAdSizeChanged',z=>pad(z&&z.height?Math.ceil(z.height)+8:60))}catch(e){}
