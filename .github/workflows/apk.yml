@@ -27,10 +27,14 @@ jobs:
           cp index.html www/index.html
           cp manifest.webmanifest sw.js icon-192.png icon-512.png www/
           npm init -y
-          npm i @capacitor/core @capacitor/cli @capacitor/android
+          npm i @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
+          npm i @capacitor-community/admob@7 || npm i @capacitor-community/admob --legacy-peer-deps
           npx cap init "Sureya Global" com.sureya.store --web-dir=www
           npx cap add android
           sed -i 's#<uses-permission android:name="android.permission.INTERNET" />#<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />\n    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />#' android/app/src/main/AndroidManifest.xml
+          sed -i 's#<uses-permission android:name="android.permission.INTERNET" />#<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="com.google.android.gms.permission.AD_ID" />#' android/app/src/main/AndroidManifest.xml
+          sed -i 's#</application>#    <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="ca-app-pub-1231085328996317-6307839032" />\n    </application>#' android/app/src/main/AndroidManifest.xml
+          grep -c "gms.ads.APPLICATION_ID" android/app/src/main/AndroidManifest.xml
           npx cap sync android
       - name: App icon from logo
         continue-on-error: true
