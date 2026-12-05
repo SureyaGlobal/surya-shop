@@ -30,8 +30,11 @@ jobs:
           npm i @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
           npm i @capacitor-community/admob@7 || npm i @capacitor-community/admob --legacy-peer-deps
           npm i -D esbuild
+          npm i -D esbuild
           npx cap init "Sureya Global" com.sureya.store --web-dir=www
           npx cap add android
+          npx esbuild admob-entry.js --bundle --format=esm --outfile=www/admob.js
+          sed -i 's#</body>#<script type="module" src="admob.js"></script>\n</body>#' www/index.html
           npx esbuild admob-entry.js --bundle --format=esm --outfile=www/admob.js
           sed -i 's#</body>#<script type="module" src="admob.js"></script>\n</body>#' www/index.html
           sed -i 's#<uses-permission android:name="android.permission.INTERNET" />#<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />\n    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />#' android/app/src/main/AndroidManifest.xml
