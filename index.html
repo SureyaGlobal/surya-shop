@@ -216,6 +216,6 @@ const catHash=()=>JSON.stringify([S.cfg.name,S.cfg.email,S.cfg.pay,S.cfg.cur,S.c
 
 view();loadCat();
 
-<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 </body>
 </html>
