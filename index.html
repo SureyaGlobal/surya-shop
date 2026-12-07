@@ -90,7 +90,7 @@ async function loadCat(){
       const r=await fetch(x+'?t='+Date.now(),{cache:'no-store'});
       if(!r.ok){CATERR=r.status+' '+x;continue}
       const d=await r.json();
-      if(Array.isArray(d.products)){d.products=d.products.slice(0,500).map(p=>({id:+p.id||0,n:String((p&&p.n)||'').slice(0,120),p:+(p&&p.p)||0,q:+(p&&p.q)||0,e:String((p&&p.e)||'📦').slice(0,8),img:(p&&typeof p.img==='string'&&/^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+\/=]+$/.test(p.img))?p.img:''}));if(d.cfg&&typeof d.cfg==='object'){d.cfg={name:String(d.cfg.name||'').slice(0,80),email:String(d.cfg.email||'').slice(0,100),pay:String(d.cfg.pay||'').slice(0,300),cur:String(d.cfg.cur||'').slice(0,10),fee:+d.cfg.fee||0,cnote:String(d.cfg.cnote||'').slice(0,300)}}else d.cfg={};CAT=d;CATERR='';try{localStorage.setItem(KC,JSON.stringify(d))}catch(e){}view();return}
+      if(Array.isArray(d.products)){d.products=d.products.filter(p=>p&&typeof p==='object'&&Number.isFinite(+p.id)&&+p.id>0&&String(p.n||'').trim()&&Number.isFinite(+p.p)&&+p.p>0&&Number.isFinite(+p.q)&&+p.q>=0).slice(0,500).map(p=>({id:+p.id||0,n:String((p&&p.n)||'').slice(0,120),p:+(p&&p.p)||0,q:+(p&&p.q)||0,e:String((p&&p.e)||'📦').slice(0,8),img:(p&&typeof p.img==='string'&&/^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+\/=]+$/.test(p.img))?p.img:''}));if(d.cfg&&typeof d.cfg==='object'){d.cfg={name:String(d.cfg.name||'').slice(0,80),email:String(d.cfg.email||'').slice(0,100),pay:String(d.cfg.pay||'').slice(0,300),cur:String(d.cfg.cur||'').slice(0,10),fee:+d.cfg.fee||0,cnote:String(d.cfg.cnote||'').slice(0,300)}}else d.cfg={};CAT=d;CATERR='';try{localStorage.setItem(KC,JSON.stringify(d))}catch(e){}view();return}
       CATERR='ፋይሉ ልክ አይደለም '+x;
     }catch(e){CATERR=((e&&e.message)||e)+' '+x}
   }
@@ -122,7 +122,7 @@ function storeH(){
   <div class="mu">ትዕዛዝዎን በየትኛው ይላኩ?</div><div class="row"><button class="b" data-c="wa" onclick="order(this.dataset.c)">💬 WhatsApp</button><button class="b" data-c="sms" onclick="order(this.dataset.c)">📩 SMS</button>${cfgv('email')?'<button class="b" data-c="mail" onclick="order(this.dataset.c)">✉️ ኢሜል</button>':''}</div>`:'<p class="mu">ጋሪው ባዶ ነው</p>'}</div>
   ${SHOP?'':'<div class="card"><h3>📍 ትዕዛዝ ተከታተል</h3><input id="tc" placeholder="የትዕዛዝ ቁጥር"><input id="te" type="email" placeholder="ኢሜል"><button class="b" onclick="trk()">ፈትሽ</button></div>'}`;
 }
-function add(id){const p=P().find(x=>x.id==id);if((cart[id]||0)<p.q)cart[id]=(cart[id]||0)+1;else toast('ከሚገኘው በላይ አይቻልም');view()}
+function add(id){const p=P().find(x=>x.id==id);if(!p){toast('ምርቱ አልተገኘም');return}if((cart[id]||0)<p.q)cart[id]=(cart[id]||0)+1;else toast('ከሚገኘው በላይ አይቻልም');view()}
 function rm(id){delete cart[id];view()}
 function order(ch){
   const n=$('#cn').value.trim(),e=$('#ce').value.trim(),ph=$('#cp').value.trim();
