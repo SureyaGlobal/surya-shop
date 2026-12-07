@@ -42,12 +42,10 @@ input,select,textarea{width:100%;padding:10px;margin:4px 0;border:1px solid var(
 <div id="t"></div>
 <script>
 (function(){
-  try{if(window.top!==window.self){window.top.location=window.self.location}}catch(e){document.documentElement.innerHTML='';throw e}
   const m=document.documentElement.dataset.mode;if(!m)return;
   const ok=['SureyaGlobal.github.io','localhost','127.0.0.1'].map(x=>x.toLowerCase());
   const host=(location.hostname||'').toLowerCase();
   if(ok.indexOf(host)<0){
-    document.documentElement.innerHTML='<body style="font-family:sans-serif;padding:24px;text-align:center"><h2>ይህ ቅጂ ያልተፈቀደ ነው</h2><p>ኦሪጅናሉ ሱቅ፦<br><a href="https://SureyaGlobal.github.io/surya-shop/">https://SureyaGlobal.github.io/surya-shop/</a></p><\/body>';
     throw new Error('unauthorized host');
   }
 })();
