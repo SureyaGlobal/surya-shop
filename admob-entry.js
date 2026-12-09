@@ -7,8 +7,11 @@ import {
   BannerAdPluginEvents
 } from '@capacitor-community/admob';
 
+let started = false;
+
 async function startAdMob() {
-  if (!Capacitor.isNativePlatform()) return;
+  if (started || !Capacitor.isNativePlatform()) return;
+  started = true;
 
   try {
     let consent = await AdMob.requestConsentInfo();
@@ -21,7 +24,7 @@ async function startAdMob() {
     }
 
     if (!consent.canRequestAds) {
-      console.log('AdMob: consent not ready');
+      console.warn('AdMob: consent does not allow ad requests yet.');
       return;
     }
 
@@ -29,12 +32,12 @@ async function startAdMob() {
 
     await AdMob.addListener(
       BannerAdPluginEvents.Loaded,
-      () => console.log('AdMob banner loaded')
+      () => console.log('Sureya AdMob banner loaded.')
     );
 
     await AdMob.addListener(
       BannerAdPluginEvents.FailedToLoad,
-      error => console.error('AdMob banner error:', error)
+      error => console.error('Sureya AdMob banner failed:', error)
     );
 
     await AdMob.showBanner({
@@ -45,8 +48,10 @@ async function startAdMob() {
       isTesting: true
     });
 
+    console.log('Sureya AdMob banner request sent.');
   } catch (error) {
-    console.error('AdMob initialization error:', error);
+    console.error('Sureya AdMob startup failed:', error);
+    started = false;
   }
 }
 
