@@ -88,11 +88,11 @@ async function startAdMob() {
     setStatus('AdMob: Requesting production banner...');
 
     await AdMob.showBanner({
-      adId: 'ca-app-pub-1231085328996317/2975757820',
+      adId: 'ca-app-pub-3940256099942544/6300978111',
       adSize: BannerAdSize.ADAPTIVE_BANNER,
       position: BannerAdPosition.BOTTOM_CENTER,
       margin: 0,
-      isTesting: false
+      isTesting: true
     });
 
     setStatus('AdMob: Banner request sent. Waiting for response...');
