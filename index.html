@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="am" data-mode="shop">
 <head>
+  <meta name="google-adsense-account" content="ca-pub-1231085328996317">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#04122e">
@@ -63,7 +64,7 @@ if(SHOP)S.products=[];
 let CAT=null,PR={};
 try{CAT=JSON.parse(localStorage.getItem(KC))}catch(e){}
 try{PR=JSON.parse(localStorage.getItem(KP))||{}}catch(e){}
-const P=()=>SHOP?((CAT&&CAT.products)||[]):S.products;
+const P=()=>SHOP?((CAT&&CAT.products)||[]).filter(p=>Number(p.q)>0):S.products;
 const cfgv=k=>SHOP?(CAT&&CAT.cfg&&CAT.cfg[k]):S.cfg[k];
 const fee=()=>+cfgv('fee')||0;
 let GP={};
